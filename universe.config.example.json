@@ -1,0 +1,33 @@
+{
+  "host": "127.0.0.1",
+  "port": 8995,
+  "data_dir": ".universe-data",
+  "universe": {
+    "id": "starter",
+    "name": "Starter Universe",
+    "root": "."
+  },
+  "adapters": {
+    "starter": true
+  },
+  "agents": [
+    {
+      "id": "agent-orchestrator",
+      "name": "Orchestrator",
+      "vendor": "claude",
+      "role": "planning & review"
+    },
+    {
+      "id": "agent-builder",
+      "name": "Builder",
+      "vendor": "codex",
+      "role": "implementation & tests"
+    },
+    {
+      "id": "agent-researcher",
+      "name": "Researcher",
+      "vendor": "gemini",
+      "role": "architecture & synthesis"
+    }
+  ]
+}

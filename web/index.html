@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night" data-calm="false">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Universe Harness</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-title">Universe Harness</span>
+        <span class="universe-pill" id="universe-name">Starter Universe</span>
+      </div>
+
+      <div class="controls-group">
+        <span class="status-pill" id="sse-status" data-state="connecting" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="status-text">Connecting</span>
+        </span>
+        <button type="button" class="ctrl-btn" id="btn-theme" aria-pressed="false" title="Switch Night / Day theme">
+          Day
+        </button>
+        <button type="button" class="ctrl-btn" id="btn-calm" aria-pressed="false" title="Toggle calm reduced-motion mode">
+          Calm
+        </button>
+        <button type="button" class="ctrl-btn" id="btn-reset" title="Reset camera view (0)">
+          Reset view
+        </button>
+      </div>
+    </header>
+
+    <main class="stage" aria-label="Universe Constellation Canvas">
+      <canvas id="universe-canvas" tabindex="0" aria-label="Interactive spatial constellation"></canvas>
+
+      <div class="canvas-hint" id="canvas-hint">
+        Drag to pan · Scroll to zoom · Click node to inspect · 0 to reset
+      </div>
+
+      <aside class="inspector" id="inspector" aria-label="Node Inspector" hidden>
+        <div class="inspector-head">
+          <div class="inspector-titles">
+            <span class="kind-badge" id="ins-kind">node</span>
+            <h2 class="inspector-title" id="ins-label">Node</h2>
+          </div>
+          <button type="button" class="icon-btn" id="btn-close-inspector" aria-label="Close inspector">
+            ✕
+          </button>
+        </div>
+
+        <p class="inspector-subtitle" id="ins-subtitle"></p>
+
+        <dl class="inspector-facts">
+          <div class="fact-row">
+            <dt>ID</dt>
+            <dd id="ins-id"></dd>
+          </div>
+          <div class="fact-row">
+            <dt>Status</dt>
+            <dd><span class="node-status-pill" id="ins-status">idle</span></dd>
+          </div>
+        </dl>
+
+        <section class="inspector-section">
+          <h3>Metadata</h3>
+          <dl class="meta-list" id="ins-meta"></dl>
+        </section>
+
+        <section class="inspector-section">
+          <h3>Connections</h3>
+          <ul class="conn-list" id="ins-connections"></ul>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

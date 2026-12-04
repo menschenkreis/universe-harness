@@ -1,0 +1,16 @@
+.universe-data/
+universe.config.json
+__pycache__/
+*.py[cod]
+*$py.class
+.DS_Store
+.venv/
+venv/
+node_modules/
+*.sqlite
+*.sqlite3
+*.sqlite-*
+.env
+.env.*
+coverage/
+.pytest_cache/
