@@ -19,10 +19,23 @@ DEFAULT_CONFIG: dict[str, Any] = {
     "universe": {
         "id": "starter",
         "name": "Starter Universe",
+        "mission": "",
         "root": ".",
+        "vault": "./vault",
+        "pillars": [],
     },
+    "onboarding": {
+        "completed": False,
+    },
+    "preferences": {
+        "theme": "night",
+        "calm": False,
+    },
+    "hierarchy": {},
     "adapters": {
         "starter": True,
+        "hierarchy": True,
+        "vault": True,
     },
     "agents": [],
 }
@@ -39,6 +52,12 @@ def deep_merge(base: dict[str, Any], override: dict[str, Any] | None) -> dict[st
         else:
             out[key] = copy.deepcopy(value)
     return out
+
+
+def resolve_config_path(config_path: str | os.PathLike[str] | None = None) -> Path:
+    """Resolve the target universe.config.json path."""
+    raw = config_path or os.environ.get("UNIVERSE_CONFIG") or "universe.config.json"
+    return Path(raw).expanduser().resolve()
 
 
 def load_config(config_path: str | os.PathLike[str] | None = None) -> dict[str, Any]:

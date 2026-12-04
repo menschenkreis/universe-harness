@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from universe_harness.config import load_config
+from universe_harness.config import load_config, resolve_config_path
 from universe_harness.server import create_server
 
 
@@ -20,14 +20,15 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
-    cfg = load_config(args.config)
+    config_path = resolve_config_path(args.config)
+    cfg = load_config(config_path)
     if args.host:
         cfg["host"] = args.host
     if args.port is not None:
         cfg["port"] = args.port
 
     web_dir = Path(__file__).resolve().parent / "web"
-    server, _state = create_server(cfg=cfg, web_dir=web_dir, quiet=args.quiet)
+    server, _state = create_server(cfg=cfg, web_dir=web_dir, config_path=config_path, quiet=args.quiet)
     host, port = server.server_address[:2]
     print(f"Universe Harness listening on http://{host}:{port}", flush=True)
     try:

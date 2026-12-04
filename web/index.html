@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="universe-token" content="__UNIVERSE_TOKEN__" />
   <title>Universe Harness</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
@@ -20,6 +21,9 @@
           <span class="status-dot" aria-hidden="true"></span>
           <span class="status-text">Connecting</span>
         </span>
+        <button type="button" class="ctrl-btn" id="btn-setup" title="Configure Universe, Obsidian Vault, and Hierarchy">
+          Setup
+        </button>
         <button type="button" class="ctrl-btn" id="btn-theme" aria-pressed="false" title="Switch Night / Day theme">
           Day
         </button>
@@ -74,6 +78,49 @@
         </section>
       </aside>
     </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <div class="wizard-backdrop" id="wizard-backdrop" hidden>
+    <section
+      class="wizard-modal"
+      id="wizard-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="wizard-title"
+    >
+      <header class="wizard-head">
+        <div>
+          <p class="wizard-kicker" id="wizard-step-label">Step 1 of 4</p>
+          <h1 class="wizard-title" id="wizard-title">Set up your Universe</h1>
+        </div>
+        <button type="button" class="icon-btn" id="btn-wizard-close" aria-label="Close setup wizard">
+          ✕
+        </button>
+      </header>
+
+      <nav class="wizard-steps" aria-label="Setup steps" id="wizard-steps">
+        <button type="button" class="step-pill" data-step="0">1. Universe</button>
+        <button type="button" class="step-pill" data-step="1">2. Obsidian Vault</button>
+        <button type="button" class="step-pill" data-step="2">3. Hierarchy</button>
+        <button type="button" class="step-pill" data-step="3">4. Launch</button>
+      </nav>
+
+      <div class="wizard-body" id="wizard-body"></div>
+
+      <div class="wizard-error" id="wizard-error" role="alert" hidden></div>
+
+      <footer class="wizard-foot">
+        <div class="wizard-foot-left">
+          <button type="button" class="ctrl-btn" id="btn-wizard-skip">Skip for now</button>
+        </div>
+        <div class="wizard-foot-right">
+          <button type="button" class="ctrl-btn" id="btn-wizard-back">Back</button>
+          <button type="button" class="ctrl-btn primary-btn" id="btn-wizard-next">Next</button>
+        </div>
+      </footer>
+    </section>
   </div>
 
   <script type="module" src="/app.js"></script>

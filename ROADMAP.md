@@ -4,11 +4,14 @@ This roadmap tracks the evolution of **Universe Harness** from a clean-room star
 
 ---
 
-## `v0.1` — Foundation *(Current)*
+## `v0.1` — Foundation & Guided Onboarding *(Current)*
 - [x] Zero-dependency Python 3 stdlib HTTP + SSE server (`server.py`, `universe_harness/server.py`).
 - [x] Config loader with JSON overrides, deep merge, and `UNIVERSE_*` environment variables.
 - [x] Typed Constellation Graph (`GraphNode`, `GraphEdge`, `UniverseSnapshot`) and fault-isolated `AdapterRegistry`.
-- [x] `StarterAdapter` emitting a reference constellation (`Lead`, `Orchestrator`, `Builder`, `Researcher`, `Repository`, `Knowledge Vault`, `Pipelines & Hosts`).
+- [x] **Guided 4-step Browser Onboarding Wizard** (auto-opens on first run, re-openable via **Setup**).
+- [x] **Obsidian Vault Provisioner** (`.obsidian/`, `README.md`, `MISSION.md`, `HIERARCHY.md` with Mermaid diagram, `NOW.md`, `LOG.md`, `DECISIONS.md`, `BACKLOG.md`, `AGENTS-GUIDE.md`).
+- [x] **Custom Hierarchy Builder** (5 selectable metaphors including non-Star-Trek default *Creative Studio*, plus fully custom lead, roles, tiers, vendors, and relationships).
+- [x] **Agent-Ready Onboarding Protocol** (`ONBOARDING.md`, `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, and `python3 -m universe_harness.onboarding`).
 - [x] Calm interactive Canvas 2D frontend (`Night`/`Day` themes, `Calm` reduced-motion toggle, pan/zoom camera, live SSE indicator, node Inspector).
 - [x] Unit test suite (`unittest`) and GitHub Actions CI.
 
@@ -21,9 +24,9 @@ This roadmap tracks the evolution of **Universe Harness** from a clean-room star
 
 ---
 
-## `v0.3` — Multi-Universe Registry & Vault Integration
+## `v0.3` — Multi-Universe Registry & Live Vault Sync
 - [ ] Switchable multi-universe registry with per-universe isolated `.universe-data/` directories.
-- [ ] Markdown / Obsidian knowledge vault adapter (live log tail, decisions, board status).
+- [ ] Live Obsidian vault watcher (live log tail, board summary, decision cards).
 - [ ] Optional knowledge-graph / ontology adapter hooks.
 
 ---
